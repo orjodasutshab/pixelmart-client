@@ -1,11 +1,11 @@
 import React from 'react';
-import { Loader2, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function LoadingPage({ label = 'Loading PixelMart...' }: { label?: string }) {
   return (
     <div className="min-h-[60vh] w-full flex flex-col items-center justify-center gap-3 px-6 py-20 bg-transparent">
-      <Loader2 className="w-6 h-6 text-[#5B21F6] animate-spin" aria-hidden="true" />
+      <span className="loading loading-spinner loading-lg text-primary" aria-hidden="true" />
       <p className="text-sm text-[#434B61]">{label}</p>
     </div>
   );
@@ -15,15 +15,15 @@ export function CardGridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="pm-product-card rounded-[24px] p-2.5 animate-pulse">
-          <div className="w-full aspect-[4/3] rounded-[16px] bg-[#ECEEF7]" />
+        <div key={i} className="pm-product-card rounded-[24px] p-2.5">
+          <div className="w-full aspect-[4/3] rounded-[16px] skeleton" />
           <div className="px-2.5 pt-3.5 pb-2 space-y-3">
-            <div className="w-28 h-3 bg-[#ECEEF7] rounded-full" />
-            <div className="w-3/4 h-4 bg-[#E3E6F2] rounded-full" />
-            <div className="w-1/2 h-3 bg-[#ECEEF7] rounded-full" />
+            <div className="w-28 h-3 skeleton rounded-full" />
+            <div className="w-3/4 h-4 skeleton rounded-full" />
+            <div className="w-1/2 h-3 skeleton rounded-full" />
             <div className="pt-3 flex justify-between items-center">
-              <div className="w-14 h-5 bg-[#E3E6F2] rounded-full" />
-              <div className="w-24 h-8 bg-[#ECEEF7] rounded-full" />
+              <div className="w-14 h-5 skeleton rounded-full" />
+              <div className="w-24 h-8 skeleton rounded-full" />
             </div>
           </div>
         </div>
@@ -57,13 +57,13 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="w-full bg-white border border-[#E4E6EB] rounded-lg px-6 py-14 text-center">
+    <div className="card card-border w-full bg-base-100 px-6 py-14 text-center items-center">
       <h3 className="font-display text-lg font-semibold text-[#111317]">{title}</h3>
       <p className="text-sm text-[#4B5262] max-w-md mx-auto mt-2 leading-relaxed">{description}</p>
       {actionLabel && actionTo && (
         <Link
           to={actionTo}
-          className="inline-flex items-center justify-center mt-5 px-5 py-2.5 text-sm font-medium text-white bg-[#111317] rounded-md hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
+          className="btn btn-primary mt-5"
         >
           {actionLabel}
         </Link>
@@ -72,7 +72,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex items-center justify-center mt-5 px-5 py-2.5 text-sm font-medium text-white bg-[#111317] rounded-md hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
+          className="btn btn-primary mt-5"
         >
           {actionLabel}
         </button>
@@ -154,13 +154,13 @@ export class ErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 text-sm font-medium text-white bg-[#111317] rounded-md hover:bg-[#1D4ED8] transition-colors"
+                className="btn btn-primary"
               >
                 Reload Page
               </button>
               <a
                 href="/"
-                className="px-4 py-2 text-sm font-medium text-[#111317] border border-[#CFD4DC] rounded-md hover:bg-[#F2F3F5] transition-colors"
+                className="btn btn-outline"
               >
                 Back to Home
               </a>
