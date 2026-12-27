@@ -216,7 +216,7 @@ export function RewardsPage() {
                   value={applyInput}
                   onChange={(e) => setApplyInput(e.target.value.toUpperCase())}
                   placeholder="PM-ABC123"
-                  className="flex-1 border border-[#CFD4DC] rounded-md px-3 py-2 text-sm font-mono uppercase bg-white focus:border-[#1D4ED8] focus:outline-none"
+                  className="flex-1 min-w-0 border border-[#CFD4DC] rounded-md px-3 py-2 text-sm font-mono uppercase bg-white focus:border-[#1D4ED8] focus:outline-none"
                 />
                 <button
                   type="submit"
